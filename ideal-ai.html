@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IDEAL AI – Ideal Confection</title>
+<meta name="claude:search" content="IDEAL AI est un assistant de gestion pour une usine textile fictive. On discute avec un agent pour gérer commandes, stocks, production, qualité et rapports, avec voix, fichiers et historique, et on dispose de pages de gestion (commandes, stocks, production, qualité, rapports). Montants en dinars tunisiens. Interface de messagerie, violet et turquoise.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f4f2ff;--card:#fff;--ink:#1e1b3a;--mute:#6b6890;--line:#e3dff5;--pri:#5b4bdb;--acc:#0fb5a2;--bot:#fff;--usr:#5b4bdb;--ok:#1f9d6b;--bad:#d64545;--warn:#e08a1e;--g1:rgba(139,125,255,.28);--g2:rgba(45,212,191,.22);--g3:rgba(255,160,122,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e0c1f;--card:#1a1734;--ink:#ede9ff;--mute:#a5a2c9;--line:#2e2a55;--pri:#8b7dff;--acc:#2dd4bf;--bot:#1a1734;--usr:#6252e8;--g1:rgba(98,82,232,.35);--g2:rgba(45,212,191,.16);--g3:rgba(255,120,150,.12)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e0c1f;--card:#1a1734;--ink:#ede9ff;--mute:#a5a2c9;--line:#2e2a55;--pri:#8b7dff;--acc:#2dd4bf;--bot:#1a1734;--usr:#6252e8;--g1:rgba(98,82,232,.35);--g2:rgba(45,212,191,.16);--g3:rgba(255,120,150,.12)}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(600px 400px at 10% -5%,var(--g1),transparent 70%),radial-gradient(500px 380px at 100% 20%,var(--g2),transparent 70%),radial-gradient(520px 400px at 30% 105%,var(--g3),transparent 70%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--card) 85%,transparent);z-index:40}
+.app{display:flex;flex-direction:column;height:100%;max-width:900px;margin:0 auto}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{text-align:center}.brand b{font-size:20px;letter-spacing:.14em;background:linear-gradient(90deg,var(--pri),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}.brand b i{font-style:normal}
+.brand small{display:block;color:var(--mute);font-size:11px;margin-top:-2px}
+.hb{display:flex;gap:6px}.hb.r{justify-content:flex-end}
+button{font:inherit;cursor:pointer;color:inherit}
+.ib{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 10px;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}.ib:hover{border-color:var(--pri)}
+.ib.on{background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;border-color:transparent}.ib svg{width:17px;height:17px}
+main{flex:1;overflow-y:auto;padding:16px 14px}
+.hero{text-align:center;margin:6px auto 18px;max-width:640px}.hero p{margin:0;color:var(--mute)}
+.hero h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:4px 0 8px}.gr{background:linear-gradient(90deg,var(--pri),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.orb{width:78px;height:78px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pri),var(--acc),#a99bff,var(--pri));animation:spin 8s linear infinite;box-shadow:0 0 36px var(--g1),0 0 70px var(--g2);position:relative}
+.orb::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+.orb b{position:relative;font-size:20px;color:var(--pri);animation:spin 8s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes p{50%{opacity:.5}}
+.hello{display:inline-block;color:var(--mute);font-size:12px;border:1px solid var(--line);background:var(--card);padding:2px 12px;border-radius:20px;margin-bottom:8px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.task{position:relative;text-align:left;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px;transition:.15s;overflow:hidden;animation:up .5s both;--c:var(--pri)}
+.task::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.task:nth-child(1){--c:#5b8def}.task:nth-child(2){--c:#f0a23b}.task:nth-child(3){--c:#8b6cf0}.task:nth-child(4){--c:#38bdf8}.task:nth-child(5){--c:#0fb5a2}
+.task:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 8px 24px var(--g1)}
+.task .n{font-size:22px}.task h3{margin:2px 0;font-size:14px}.task span{font-size:12px;color:var(--mute)}
+.task em{position:absolute;top:10px;right:10px;font-style:normal;font-size:11px;background:var(--bg);border-radius:20px;padding:1px 8px;color:var(--pri);font-weight:600}
+.live{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.live span{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12.5px;color:var(--mute)}.live b{color:var(--ink)}
+.live .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:p 1.4s infinite;padding:0;border:0}
+.msg{display:flex;margin:10px 0;gap:8px}.msg.u{justify-content:flex-end}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.bub{max-width:min(640px,88%);padding:10px 13px;border-radius:14px;background:var(--bot);border:1px solid var(--line);overflow-x:auto}
+.u .bub{background:linear-gradient(135deg,var(--pri),var(--usr));color:#fff;border-color:transparent}
+.bub p{margin:0 0 6px}.bub p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:600}
+.tag{padding:1px 8px;border-radius:20px;font-size:11px;font-weight:600;color:#fff}.g{background:var(--ok)}.r{background:var(--bad)}.o{background:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:6px 0}
+.kpi{background:var(--bg);border-radius:10px;padding:8px}.kpi small{color:var(--mute);display:block;font-size:11px}.kpi b{font-size:16px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0}.bar i{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--pri),var(--acc))}.bar span:first-child{width:130px;flex:none}
+.act{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}.act button,.sm{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:3px 11px;font-size:12px}.act button:hover,.sm:hover{border-color:var(--pri)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 14px 0}.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;font-size:12.5px}.chips.hide{display:none}
+.bar-in{display:flex;gap:6px;align-items:flex-end;padding:10px 14px 12px}
+.box{flex:1;display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:4px 6px;box-shadow:0 2px 14px var(--g1)}.box:focus-within{border-color:var(--pri)}
+.box input[type=text]{flex:1;border:0;background:none;color:var(--ink);font:inherit;padding:8px;outline:none;min-width:0}
+.rb{border:0;background:none;font-size:18px;border-radius:50%;width:36px;height:36px}.rb.rec{background:var(--pri);color:#fff;animation:p 1s infinite}
+.send{border:0;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;border-radius:24px;padding:0 18px;height:44px;font-weight:600;box-shadow:0 4px 14px var(--g1)}
+.fchip{font-size:12px;color:var(--mute);padding:0 16px 4px}.typing{color:var(--mute);font-size:13px}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);background:var(--card);border-right:1px solid var(--line);z-index:20;transform:translateX(-102%);transition:.2s;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px;overflow-y:auto}
+.drawer.open{transform:none}.drawer h2{margin:0 0 10px;font-size:16px}
+.hi{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px}.hi small{color:var(--mute);display:block}
+.pn{position:fixed;inset:0;z-index:30;background:rgba(10,8,30,.55);display:none;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}.pn.open{display:flex}
+.pc{background:var(--card);width:min(900px,100%);max-height:92%;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.pt{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line)}
+.pb{overflow:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.pb h3{margin:4px 0 8px;font-size:15px}
+.frm{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.frm input,.frm select{flex:1;min-width:110px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px;font:inherit}
+</style>
+</head>
+<body>
+<div class="drawer" id="dr"><h2>🕘 Historique des messages</h2><button class="ib on" onclick="newChat()" style="width:100%">+ Nouvelle discussion</button><div id="hl"></div><button class="ib" onclick="clearAll()" style="margin-top:10px">Effacer l’historique</button></div>
+<div class="pn" id="pn" onclick="if(event.target===this)closePg()"><div class="pc"><div class="pt" id="pt"></div><div class="pb" id="pb"></div></div></div>
+<div class="app">
+<header>
+ <div class="hb"><button class="ib" onclick="tog()">🕘</button><button class="ib" onclick="openPg()">📋 Pages</button></div>
+ <div class="brand"><b>IDEAL <i>AI</i></b><small>Ideal Confection · Agent intelligent</small></div>
+ <div class="hb r"><button class="ib" id="tb" onclick="toggleTheme()" title="Mode clair / sombre"></button><button class="ib on" id="vb" onclick="togVoice()" title="Lecture vocale automatique"></button></div>
+</header>
+<main id="main">
+ <div class="hero" id="hero">
+  <div class="orb"><b>AI</b></div><small class="hello" id="hello"></small><h1>Votre usine, <span class="gr">pilotée par l’IA</span></h1>
+  <p>Discutez avec moi : j’automatise vos commandes, stocks, production, qualité et rapports. Écrivez, parlez 🎤 ou joignez un fichier 📎.</p>
+  <div class="tasks" id="tasks"></div><div class="live" id="live"></div>
+ </div>
+ <div id="chat"></div>
+</main>
+<div class="chips hide" id="chips"></div>
+<div class="fchip" id="fc"></div>
+<div class="bar-in">
+ <div class="box">
+  <button class="rb" title="Joindre un fichier" onclick="$('file').click()">📎</button>
+  <input type="file" id="file" hidden accept=".csv,.txt,.json,.xlsx,.pdf,image/*">
+  <input type="text" id="in" placeholder="Discutez avec l’agent IDEAL AI…" autocomplete="off">
+  <button class="rb" id="mic" title="Message vocal" onclick="mic()">🎤</button>
+ </div>
+ <button class="send" onclick="send()">Envoyer ➤</button>
+</div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return Number(n).toLocaleString("fr-FR",{maximumFractionDigits:0})+" DT"};
+var D={
+ orders:[
+  {id:"CMD-2401",c:"Sofitex Export",p:"Chemise coton",q:1200,t:48000,d:"12/12/2026",s:"En production"},
+  {id:"CMD-2402",c:"Mode Méditerranée (FR)",p:"Polo piqué",q:800,t:26400,d:"05/12/2026",s:"En retard"},
+  {id:"CMD-2403",c:"Zeeman Textiles (NL)",p:"T-shirt basique",q:3000,t:36000,d:"20/12/2026",s:"En production"},
+  {id:"CMD-2404",c:"Magasin Général Tunis",p:"Pantalon chino",q:450,t:31500,d:"15/12/2026",s:"Confirmée"},
+  {id:"CMD-2405",c:"Sofitex Export",p:"Veste légère",q:300,t:27000,d:"28/12/2026",s:"Nouvelle"},
+  {id:"CMD-2406",c:"Boutique Sousse Fashion",p:"Polo piqué",q:250,t:8250,d:"09/12/2026",s:"Expédiée"}],
+ stock:[
+  {n:"Tissu coton blanc (m)",q:850,m:1200,pr:9.5,f:"Texti Monastir"},
+  {n:"Tissu piqué bleu (m)",q:2400,m:1500,pr:11,f:"Texti Monastir"},
+  {n:"Fil polyester (cônes)",q:60,m:150,pr:4.2,f:"FilTunis"},
+  {n:"Boutons nacre (pcs)",q:9000,m:5000,pr:0.12,f:"Accessoires Sfax"},
+  {n:"Fermetures éclair (pcs)",q:400,m:600,pr:1.8,f:"Accessoires Sfax"},
+  {n:"Étiquettes tissées (pcs)",q:15000,m:6000,pr:0.08,f:"Étiq-Print"},
+  {n:"Cartons d’emballage",q:320,m:300,pr:1.5,f:"Cartonnerie Ben Arous"}],
+ lines:[
+  {n:"Coupe",oee:84,o:940,t:1000},{n:"Assemblage A",oee:71,o:610,t:800},
+  {n:"Assemblage B",oee:63,o:480,t:800},{n:"Finition",oee:88,o:790,t:850},{n:"Emballage",oee:91,o:820,t:850}],
+ defects:[{t:"Couture défaillante",c:46},{t:"Tache / salissure",c:28},{t:"Défaut de tissu",c:21},{t:"Mauvaise taille / étiquette",c:12},{t:"Fil apparent",c:9}],
+ checked:5200,
+ sales:[["Juil.",182000],["Août",141000],["Sept.",203000],["Oct.",226000],["Nov.",241000],["Déc. (en cours)",118000]]
+};
+var INIT=JSON.stringify(D);
+var PRICE={chemise:40,polo:33,"t-shirt":12,tshirt:12,pantalon:70,veste:90},FAB={chemise:1.6,polo:1.4,"t-shirt":1.1,tshirt:1.1,pantalon:1.8,veste:2.4};
+var NAMES={chemise:"Chemise coton",polo:"Polo piqué","t-shirt":"T-shirt basique",tshirt:"T-shirt basique",pantalon:"Pantalon chino",veste:"Veste légère"};
+var TASKS=[["1","Commandes clients","Suivi, création, retards","Quelles sont les commandes en cours ?","🧾"],
+ ["2","Stocks & alertes","Réapprovisionnement auto","Montre-moi les alertes de stock","📦"],
+ ["3","Production","Suivi & optimisation","Analyse la production et optimise-la","🏭"],
+ ["4","Qualité","Défauts & inspection","Fais le contrôle qualité","🔎"],
+ ["5","Rapports & décisions","Synthèse intelligente","Génère le rapport de direction","📊"]];
+var KEY="idealai_hist",convs=[],cur=null,voiceOn=true,att=null,ST=["Nouvelle","Confirmée","En production","Expédiée"];
+function load(){try{convs=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){convs=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(convs))}catch(e){}}
+function saveD(){try{localStorage.setItem("idealai_data",JSON.stringify(D))}catch(e){}}
+function loadD(){try{var x=JSON.parse(localStorage.getItem("idealai_data")||"null");if(x&&x.orders&&x.stock&&x.lines&&x.defects)D=x}catch(e){}}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function tag(t,c){return '<span class="tag '+c+'">'+t+'</span>'}
+function tbl(h,r){return "<table><tr>"+h.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr>"+r.map(function(x){return"<tr>"+x.map(function(y){return"<td>"+y+"</td>"}).join("")+"</tr>"}).join("")+"</table>"}
+function kpis(a){return '<div class="kpis">'+a.map(function(x){return'<div class="kpi"><small>'+x[0]+"</small><b>"+x[1]+"</b></div>"}).join("")+"</div>"}
+function acts(a){return '<div class="act">'+a.map(function(x){return'<button onclick="ask(\''+x.replace(/'/g,"\\'")+'\')">'+x+"</button>"}).join("")+"</div>"}
+function low(){return D.stock.filter(function(s){return s.q<s.m})}
+function stTag(s){return tag(s,{"En retard":"r","Expédiée":"g","Nouvelle":"o"}[s]||"o")}
+function nid(){return"CMD-"+(Math.max.apply(null,D.orders.map(function(o){return+o.id.slice(4)||0}).concat(2400))+1)}
+function dRate(){return D.defects.reduce(function(a,d){return a+d.c},0)/D.checked*100}
+function avgOee(){return Math.round(D.lines.reduce(function(a,l){return a+l.oee},0)/D.lines.length)}
+function openOrd(){return D.orders.filter(function(o){return o.s!="Expédiée"}).length}
+
+/* ===== Cerveau de l'agent ===== */
+function agent(q){
+ var n=norm(q),h="";
+ if(/(nouvelle|creer|cree|ajoute|passer).*commande|commande.*(de|pour)\s*\d+/.test(n)&&/\d+/.test(n)){
+  var qty=+n.match(/\d+/)[0],k=Object.keys(PRICE).find(function(x){return n.indexOf(x)>-1})||"t-shirt";
+  var cl=(q.match(/pour\s+([A-Za-zÀ-ÿ0-9' ]{2,30})/i)||[])[1];cl=cl?cl.trim():"Client divers";
+  var need=Math.round(qty*FAB[k]),cot=D.stock[0].q,id=nid();
+  D.orders.push({id:id,c:cl,p:NAMES[k],q:qty,t:qty*PRICE[k],d:"31/12/2026",s:"Nouvelle"});
+  h="<p>✅ Commande <b>"+id+"</b> créée pour <b>"+esc(cl)+"</b> : "+qty+" × "+NAMES[k]+" = <b>"+fmt(qty*PRICE[k])+"</b>.</p><p>Tissu nécessaire : ~"+need+" m. "+(need>cot?tag("Stock insuffisant","r")+" Il manque "+(need-cot)+" m de coton blanc, je propose un réapprovisionnement.":tag("Stock suffisant","g"))+"</p>"+acts(["Réapprovisionner","Quelles sont les commandes en cours ?"]);
+  return {h:h,t:"Commande "+id+" créée pour "+cl+", "+qty+" "+NAMES[k]+", pour "+qty*PRICE[k]+" dinars. "+(need>cot?"Attention, le stock de tissu est insuffisant.":"Le stock est suffisant.")};
+ }
+ if(/reapprovision|commander (le|les|du)|passe.*achat|bon de commande/.test(n)&&!/alerte/.test(n)){
+  var L=low();if(!L.length)return{h:"<p>Aucun réapprovisionnement nécessaire ✅</p>",t:"Aucun réapprovisionnement nécessaire."};
+  var tot=0,rows=L.map(function(s){var qq=s.m*2-s.q,c=qq*s.pr;tot+=c;var r=[s.n,qq,s.f,fmt(c)];s.q=s.m*2;return r});
+  return{h:"<p>📦 J’ai généré et envoyé les bons d’achat :</p>"+tbl(["Article","Qté","Fournisseur","Coût"],rows)+"<p>Total : <b>"+fmt(tot)+"</b>. Stocks mis à jour (livraison prévue sous 3 à 5 jours).</p>",t:"J’ai généré "+L.length+" bons d’achat pour un total de "+Math.round(tot)+" dinars."};
+ }
+ if(/stock|alerte|rupture|approvision/.test(n)){
+  var L2=low();
+  h="<p>📦 État des stocks : "+(L2.length?tag(L2.length+" alertes","r"):tag("OK","g"))+"</p>"+tbl(["Article","Stock","Seuil","État"],D.stock.map(function(s){var r=s.q/s.m;return[s.n,s.q.toLocaleString("fr-FR"),s.m.toLocaleString("fr-FR"),s.q<s.m?(r<.6?tag("Critique","r"):tag("Bas","o")):tag("OK","g")]}));
+  var tc=L2.reduce(function(a,s){return a+(s.m*2-s.q)*s.pr},0);
+  if(L2.length)h+="<p>Réapprovisionnement conseillé : <b>"+fmt(tc)+"</b> pour "+L2.length+" articles.</p>"+acts(["Réapprovisionner"]);
+  return{h:h,t:L2.length?"Attention, "+L2.length+" articles sont sous le seuil : "+L2.map(function(s){return s.n.replace(/\(.*\)/,"")}).join(", ")+". Je recommande un réapprovisionnement d’environ "+Math.round(tc)+" dinars.":"Tous les stocks sont au-dessus des seuils."};
+ }
+ if(/commande|client|livraison|retard/.test(n)){
+  var O=D.orders;if(/retard/.test(n))O=O.filter(function(o){return o.s=="En retard"});
+  var tot2=O.reduce(function(a,o){return a+o.t},0);
+  h=kpis([["Commandes",O.length],["Montant total",fmt(tot2)],["En retard",D.orders.filter(function(o){return o.s=="En retard"}).length]])+tbl(["N°","Client","Produit","Qté","Montant","Échéance","Statut"],O.map(function(o){return[o.id,esc(o.c),o.p,o.q,fmt(o.t),o.d,stTag(o.s)]}));
+  h+="<p>💡 CMD-2402 est en retard : je recommande de la prioriser sur l’Assemblage A.</p>"+acts(["Nouvelle commande de 500 polos pour Sofitex","Analyse la production et optimise-la"]);
+  return{h:h,t:"Vous avez "+O.length+" commandes pour "+Math.round(tot2)+" dinars. La commande 2402 est en retard, je recommande de la prioriser."};
+ }
+ if(/production|optimis|rendement|ligne|machine|atelier/.test(n)){
+  var w=D.lines.slice().sort(function(a,b){return a.oee-b.oee})[0],avg=avgOee();
+  h=kpis([["Rendement moyen (TRS)",avg+"%"],["Goulot",w.n],["Objectif jour","85%"]])+D.lines.map(function(l){return'<div class="bar"><span>'+l.n+'</span><i style="width:'+l.oee+'%;background:'+(l.oee<70?"var(--bad)":l.oee<80?"var(--warn)":"var(--ok)")+'"></i><span>'+l.oee+"% · "+l.o+"/"+l.t+"</span></div>"}).join("");
+  h+="<p><b>Optimisation proposée :</b></p><p>1️⃣ Transférer 2 opératrices de Coupe vers "+w.n+" (+9 pts estimés).<br>2️⃣ Planifier la maintenance préventive des machines d’Assemblage B.<br>3️⃣ Regrouper les petites séries de polos pour réduire les changements d’outillage (−45 min/jour).</p><p>Gain estimé : <b>+3 200 pièces/semaine</b>, soit environ <b>"+fmt(3200*18)+"</b> de valeur ajoutée.</p>"+acts(["Fais le contrôle qualité"]);
+  return{h:h,t:"Le rendement moyen est de "+avg+" pour cent. Le goulot d’étranglement est "+w.n+". Je propose de transférer deux opératrices de la coupe et de planifier une maintenance préventive. Gain estimé : 3200 pièces par semaine."};
+ }
+ if(/qualite|defaut|inspect|controle|rebut/.test(n)){
+  var tot3=D.defects.reduce(function(a,d){return a+d.c},0),rate=dRate().toFixed(1).replace(".",",");
+  var ins="";if(/inspect|lot|detect/.test(n)){var lot=200,bad=Math.floor(Math.random()*9)+1,d=D.defects[Math.floor(Math.random()*D.defects.length)];ins="<p>🔍 <b>Inspection simulée du lot de "+lot+" pièces :</b> "+bad+" défaut(s) détecté(s), principalement « "+d.t+" ». "+(bad>5?tag("Lot bloqué","r"):tag("Lot validé","g"))+"</p>"}
+  h=kpis([["Taux de défauts",rate+"%"],["Pièces contrôlées",D.checked.toLocaleString("fr-FR")],["Coût des rebuts",fmt(tot3*22)]])+D.defects.map(function(d){return'<div class="bar"><span>'+d.t+'</span><i style="width:'+d.c*2+'px"></i><span>'+d.c+"</span></div>"}).join("")+ins+"<p>💡 Les coutures représentent "+Math.round(D.defects[0].c/tot3*100)+"% des défauts : vérifier la tension de fil sur l’Assemblage B.</p>"+acts(["Inspecter un lot","Génère le rapport de direction"]);
+  return{h:h,t:"Le taux de défauts est de "+rate+" pour cent. La première cause est la couture défaillante. Je recommande de vérifier la tension des fils sur l’assemblage B."+(ins?" Inspection du lot terminée.":"")};
+ }
+ if(/rapport|decision|synthese|bilan|direction|kpi|chiffre/.test(n)){
+  var ca=D.sales.reduce(function(a,s){return a+s[1]},0),mx=Math.max.apply(null,D.sales.map(function(s){return s[1]})),L3=low();
+  h="<p>📊 <b>Rapport de direction – "+new Date().toLocaleDateString("fr-FR")+"</b></p>"+kpis([["CA 6 mois",fmt(ca)],["Commandes ouvertes",openOrd()],["Alertes stock",L3.length],["Taux défauts",dRate().toFixed(1).replace(".",",")+"%"]])+D.sales.map(function(s){return'<div class="bar"><span>'+s[0]+'</span><i style="width:'+Math.round(s[1]/mx*180)+'px"></i><span>'+fmt(s[1])+"</span></div>"}).join("")+"<p><b>Aide à la décision :</b></p><p>✔ Réapprovisionner coton et fil sous 48 h (risque de rupture sur CMD-2401 et 2403).<br>✔ Prioriser CMD-2402 (retard, client France stratégique).<br>✔ Corriger la tension de couture : −30% de rebuts estimé.<br>✔ Renforcer Assemblage B : goulot de production.</p>"+acts(["Réapprovisionner"]);
+  return{h:h,t:"Rapport de direction. Chiffre d’affaires sur six mois : "+Math.round(ca)+" dinars. "+L3.length+" alertes de stock. Mes recommandations : réapprovisionner coton et fil sous 48 heures, prioriser la commande 2402, corriger la tension de couture, et renforcer l’assemblage B."};
+ }
+ if(/bonjour|salut|aide|help|que sais|qui es|merci/.test(n)||n.length<3)
+  return{h:"<p>Je suis <b>IDEAL AI</b>, l’agent d’Ideal Confection. Je peux :</p><p>🧾 gérer les commandes (ex : « nouvelle commande de 500 polos pour Zeeman »)<br>📦 surveiller les stocks et réapprovisionner<br>🏭 optimiser la production<br>🔎 contrôler la qualité<br>📊 produire des rapports et recommandations</p><p>Tous les montants sont en dinars tunisiens (DT). Le bouton 📋 Pages ouvre les écrans de gestion.</p>",t:"Je suis IDEAL AI. Je gère les commandes, les stocks, la production, la qualité et les rapports. Que voulez-vous faire ?"};
+ return{h:"<p>Je n’ai pas bien compris 🤔. Essayez : <i>commandes en retard</i>, <i>alertes de stock</i>, <i>optimise la production</i>, <i>contrôle qualité</i> ou <i>rapport de direction</i>.</p>"+acts(TASKS.map(function(x){return x[3]}).slice(0,3)),t:"Je n’ai pas bien compris. Essayez : commandes, stocks, production, qualité ou rapport."};
+}
+function fileReply(f,txt){
+  var h='<p>📎 Fichier reçu : <b>'+esc(f.name)+'</b> ('+Math.max(1,Math.round(f.size/1024))+' Ko).</p>',t="J’ai reçu le fichier "+f.name+". ";
+  if(txt&&/\.(csv|txt)$/i.test(f.name)){
+   var L=txt.trim().split(/\r?\n/),hd=L[0].split(/[;,\t]/),nums=0,sum=0;
+   var amt=hd.findIndex(function(x){return /montant|total|prix|amount/i.test(x)});
+   if(amt>-1)L.slice(1).forEach(function(r){var v=parseFloat(r.split(/[;,\t]/)[amt]);if(!isNaN(v)){nums++;sum+=v}});
+   h+="<p>"+(L.length-1)+" lignes, "+hd.length+" colonnes ("+esc(hd.slice(0,5).join(", "))+")."+(nums?" Somme de la colonne « "+esc(hd[amt])+" » : <b>"+fmt(sum)+"</b>.":"")+"</p>";
+   t+="Il contient "+(L.length-1)+" lignes."+(nums?" Total : "+Math.round(sum)+" dinars.":"");
+  }else if(txt&&/\.json$/i.test(f.name)){
+   try{var j=JSON.parse(txt);h+="<p>JSON valide : "+(Array.isArray(j)?j.length+" éléments.":Object.keys(j).length+" clés.")+"</p>";t+="Le fichier JSON est valide."}catch(e){h+="<p>JSON invalide.</p>";t+="Le JSON est invalide."}
+  }else h+="<p>Je l’ai enregistré. Dites-moi ce que je dois en faire (analyser, importer des commandes, comparer au stock…).</p>";
+  return{h:h,t:t};
+}
+
+/* ===== Pages de gestion ===== */
+var pg="cmd",PG=[["cmd","🧾 Commandes"],["stk","📦 Stocks"],["prd","🏭 Production"],["qual","🔎 Qualité"],["rap","📊 Rapports"]];
+function openPg(p){pg=typeof p=="string"?p:pg;$("dr").classList.remove("open");$("pn").classList.add("open");drawPg()}
+function closePg(){$("pn").classList.remove("open")}
+function chg(){saveD();drawPg();live();bdg()}
+function goChat(q){closePg();ask(q)}
+function drawPg(){
+ $("pt").innerHTML=PG.map(function(x){return'<button class="ib'+(x[0]==pg?" on":"")+'" onclick="openPg(\''+x[0]+'\')">'+x[1]+"</button>"}).join("")+'<button class="ib" style="margin-left:auto" onclick="closePg()">✕ Fermer</button>';
+ var h="";
+ if(pg=="cmd"){
+  h='<h3>Nouvelle commande</h3><div class="frm"><input id="c1" placeholder="Client"><select id="p1">'+["chemise","polo","t-shirt","pantalon","veste"].map(function(k){return'<option value="'+k+'">'+NAMES[k]+" ("+PRICE[k]+" DT)</option>"}).join("")+'</select><input id="q1" type="number" min="1" placeholder="Quantité"><button class="send" onclick="addOrd()">Créer</button></div>'
+  +tbl(["N°","Client","Produit","Qté","Montant","Statut",""],D.orders.map(function(o,i){return[o.id,esc(o.c),o.p,o.q,fmt(o.t),stTag(o.s)+' <button class="sm" onclick="nextSt('+i+')">Avancer ▸</button>','<button class="sm" onclick="delOrd('+i+')">✕</button>']}))
+  +'<div class="act"><button onclick="goChat(\'Quelles sont les commandes en cours ?\')">Demander à l’agent</button></div>';
+ }else if(pg=="stk"){
+  h=kpis([["Articles",D.stock.length],["Alertes",low().length]])+tbl(["Article","Stock","Seuil","Fournisseur","État",""],D.stock.map(function(s,i){return[s.n,s.q.toLocaleString("fr-FR"),s.m.toLocaleString("fr-FR"),s.f,s.q<s.m?tag("Bas","r"):tag("OK","g"),'<button class="sm" onclick="rst('+i+')">Réappro</button>']}))
+  +'<div class="act"><button onclick="rstAll()">Tout réapprovisionner</button><button onclick="goChat(\'Montre-moi les alertes de stock\')">Demander à l’agent</button></div>';
+ }else if(pg=="prd"){
+  h=kpis([["TRS moyen",avgOee()+"%"],["Objectif","85%"]])+D.lines.map(function(l,i){return'<div class="bar"><span>'+l.n+'</span><i style="width:'+l.oee+'%;background:'+(l.oee<70?"var(--bad)":l.oee<80?"var(--warn)":"var(--ok)")+'"></i><span>'+l.oee+"% · "+l.o+"/"+l.t+'</span><button class="sm" onclick="adj('+i+',1)">+1</button><button class="sm" onclick="adj('+i+',-1)">−1</button></div>'}).join("")
+  +'<div class="act"><button onclick="goChat(\'Analyse la production et optimise-la\')">Optimiser avec l’IA</button></div>';
+ }else if(pg=="qual"){
+  h=kpis([["Taux de défauts",dRate().toFixed(1).replace(".",",")+"%"],["Contrôlées",D.checked.toLocaleString("fr-FR")]])+D.defects.map(function(d,i){return'<div class="bar"><span>'+d.t+'</span><i style="width:'+d.c*2+'px"></i><span>'+d.c+'</span><button class="sm" onclick="addDef('+i+')">+ défaut</button></div>'}).join("")
+  +'<div class="act"><button onclick="goChat(\'Inspecter un lot\')">Inspecter un lot</button><button onclick="goChat(\'Fais le contrôle qualité\')">Demander à l’agent</button></div>';
+ }else{
+  var ca=D.sales.reduce(function(a,s){return a+s[1]},0);
+  h=kpis([["CA 6 mois",fmt(ca)],["CA du mois",fmt(D.sales[5][1])],["Commandes ouvertes",openOrd()],["Alertes stock",low().length]])
+  +'<div class="act"><button onclick="goChat(\'Génère le rapport de direction\')">Générer le rapport</button><button onclick="resetD()">Réinitialiser les données</button></div>';
+ }
+ $("pb").innerHTML=h;
+}
+function addOrd(){var q=parseInt($("q1").value,10),k=$("p1").value;if(!(q>0)){$("q1").focus();return}
+ D.orders.push({id:nid(),c:$("c1").value.trim()||"Client divers",p:NAMES[k],q:q,t:q*PRICE[k],d:"31/12/2026",s:"Nouvelle"});chg()}
+function nextSt(i){var o=D.orders[i];o.s=o.s=="En retard"?"Expédiée":ST[(ST.indexOf(o.s)+1)%ST.length];chg()}
+function delOrd(i){D.orders.splice(i,1);chg()}
+function rst(i){D.stock[i].q=Math.max(D.stock[i].q,D.stock[i].m*2);chg()}
+function rstAll(){D.stock.forEach(function(s){if(s.q<s.m)s.q=s.m*2});chg()}
+function adj(i,v){var l=D.lines[i];l.oee=Math.min(100,Math.max(0,l.oee+v));chg()}
+function addDef(i){D.defects[i].c++;chg()}
+function resetD(){try{localStorage.removeItem("idealai_data")}catch(e){}D=JSON.parse(INIT);chg()}
+
+/* ===== Interface ===== */
+function render(role,h,t){
+  var d=document.createElement("div");d.className="msg "+(role=="u"?"u":"");
+  d.innerHTML=(role=="u"?"":'<div class="av">AI</div>')+'<div class="bub">'+h+(role=="u"?"":'<div class="act"><button onclick="speak(this)" data-t="'+encodeURIComponent(t||"")+'">🔊 Écouter la réponse</button></div>')+"</div>";
+  $("chat").appendChild(d);$("main").scrollTop=$("main").scrollHeight;
+}
+function addMsg(role,h,t){
+  if(!cur){cur={id:Date.now(),title:"",msgs:[]};convs.unshift(cur)}
+  if(!cur.title&&role=="u")cur.title=t.slice(0,40);
+  cur.msgs.push({r:role,h:h,t:t});save();render(role,h,t);
+}
+function start(){$("hero").style.display="none";$("chips").classList.remove("hide")}
+function ask(q){$("in").value=q;send()}
+function send(){
+  var q=$("in").value.trim();if(!q&&!att)return;
+  start();var f=att;att=null;$("fc").textContent="";$("in").value="";
+  if(f){addMsg("u","<p>📎 "+esc(f.file.name)+(q?"<br>"+esc(q):"")+"</p>",q||f.file.name);var r=fileReply(f.file,f.text);reply(r.h+(q?agent(q).h:""),r.t)}
+  else{addMsg("u","<p>"+esc(q)+"</p>",q);var tp=document.createElement("div");tp.className="typing";tp.textContent="IDEAL AI réfléchit…";$("chat").appendChild(tp);
+   setTimeout(function(){tp.remove();var r=agent(q);reply(r.h,r.t)},450)}
+}
+function reply(h,t){addMsg("b",h,t);saveD();live();bdg();if(voiceOn)say(t)}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";speechSynthesis.speak(u)}catch(e){}}
+function speak(b){say(decodeURIComponent(b.dataset.t))}
+function togVoice(){voiceOn=!voiceOn;$("vb").classList.toggle("on",voiceOn);$("vb").innerHTML=(voiceOn?SPK:MUT)+" Voix";if(!voiceOn)try{speechSynthesis.cancel()}catch(e){}}
+var rec=null;
+function mic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert("La reconnaissance vocale n’est pas disponible sur ce navigateur. Utilisez Chrome ou Edge.");return}
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang="fr-FR";rec.interimResults=true;$("mic").classList.add("rec");
+  rec.onresult=function(e){var s="";for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;$("in").value=s;if(e.results[e.results.length-1].isFinal){rec.stop();setTimeout(send,300)}};
+  rec.onend=function(){rec=null;$("mic").classList.remove("rec")};rec.onerror=function(){rec=null;$("mic").classList.remove("rec")};
+  try{rec.start()}catch(e){rec=null;$("mic").classList.remove("rec")}
+}
+$("file").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){att={file:f,text:r.result};$("fc").textContent="📎 "+f.name+" prêt à envoyer"};
+  if(/\.(csv|txt|json)$/i.test(f.name))r.readAsText(f);else{att={file:f,text:""};$("fc").textContent="📎 "+f.name+" prêt à envoyer"}
+  e.target.value="";
+});
+$("in").addEventListener("keydown",function(e){if(e.key=="Enter")send()});
+document.addEventListener("keydown",function(e){if(e.key=="Escape"){closePg();$("dr").classList.remove("open")}});
+document.addEventListener("click",function(e){var d=$("dr");if(d.classList.contains("open")&&!d.contains(e.target)&&!e.target.closest(".hb"))d.classList.remove("open")});
+function tog(){$("dr").classList.toggle("open");hist()}
+function hist(){$("hl").innerHTML=convs.length?convs.map(function(c,i){return'<button class="hi" onclick="openC('+i+')">'+(esc(c.title)||"Discussion")+"<small>"+new Date(c.id).toLocaleString("fr-FR")+" · "+c.msgs.length+" messages</small></button>"}).join(""):'<p class="typing">Aucune discussion enregistrée.</p>'}
+function openC(i){cur=convs[i];$("chat").innerHTML="";start();cur.msgs.forEach(function(m){render(m.r,m.h,m.t)});$("dr").classList.remove("open")}
+function newChat(){cur=null;$("chat").innerHTML="";$("hero").style.display="";$("chips").classList.add("hide");$("dr").classList.remove("open");try{speechSynthesis.cancel()}catch(e){}}
+function clearAll(){convs=[];cur=null;save();newChat();hist()}
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+var SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+var MUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("tb").innerHTML=t=="dark"?SUN:MOON;try{localStorage.setItem("idealai_theme",t)}catch(e){}}
+function initTheme(){var t=null;try{t=localStorage.getItem("idealai_theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";setTheme(t)}
+function toggleTheme(){setTheme(document.documentElement.getAttribute("data-theme")=="dark"?"light":"dark")}
+function live(){var h=new Date().getHours(),g=h<12?"Bonjour":h<18?"Bon après-midi":"Bonsoir";$("hello").textContent=g+" · "+new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+ $("live").innerHTML='<span><i class="dot"></i>En direct</span><span>CA du mois <b>'+fmt(D.sales[5][1])+'</b></span><span>Commandes ouvertes <b>'+openOrd()+'</b></span><span>Rendement <b>'+avgOee()+'%</b></span>'}
+function badges(){return[D.orders.filter(function(o){return o.s=="En retard"}).length+" retard",low().length+" alertes",D.lines.length+" lignes",dRate().toFixed(1).replace(".",",")+"% défauts","Prêt"]}
+function bdg(){var b=badges();document.querySelectorAll(".task em").forEach(function(e,i){e.textContent=b[i]})}
+(function init(){
+  load();loadD();initTheme();live();$("vb").innerHTML=SPK+" Voix";var b=badges();
+  $("tasks").innerHTML=TASKS.map(function(x,i){return'<button class="task" onclick="ask(\''+x[3]+'\')" style="animation-delay:'+(.05+i*.07)+'s"><em>'+b[i]+'</em><div class="n">'+x[4]+"</div><h3>"+x[1]+"</h3><span>"+x[2]+"</span></button>"}).join("");
+  $("chips").innerHTML=TASKS.map(function(x){return'<button onclick="ask(\''+x[3]+'\')">'+x[1]+"</button>"}).join("");
+})();
+</script>
+</body>
+</html>
